@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading, Writing & Public Speaking Tutoring</title>
+<meta name="description" content="Webcam tutoring in reading, writing, spelling, public speaking and beginning acting with Tania Merolla, based in Las Vegas, NV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="sample" id="sample" hidden>Almost done: add your email in config.js, then set sample to false.</div>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html" data-c="name">Tutoring</a>
+  <a class="hide-sm" href="#subjects">Subjects</a>
+  <a class="hide-sm" href="#classes">Classes</a>
+  <a class="hide-sm" href="#packages">Packages</a>
+  <a class="hide-sm" href="#reviews">Reviews</a>
+  <a class="hide-sm" href="#about">About</a>
+  <a class="btn" href="book.html">Book a class</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1 data-c="tagline">Find your voice</h1>
+    <p class="lede" data-c="intro"></p>
+    <div class="actions">
+      <a class="btn" href="book.html">Book a class</a>
+      <a class="btn ghost" href="#packages">See packages</a>
+    </div>
+    <ul class="creds" id="creds"></ul>
+    <p class="where" data-c="location"></p>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 600 500">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0a15"/><stop offset="1" stop-color="#4a1020"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#ffcc4d" stop-opacity=".18"/></linearGradient>
+        <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffcc4d" stop-opacity="0"/></radialGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3420"/><stop offset="1" stop-color="#3a1a10"/></linearGradient>
+        <linearGradient id="drape" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6d0f24"/><stop offset=".25" stop-color="#b8203f"/><stop offset=".5" stop-color="#7a1128"/><stop offset=".75" stop-color="#c42747"/><stop offset="1" stop-color="#6d0f24"/>
+        </linearGradient>
+        <clipPath id="frame"><rect x="0" y="0" width="600" height="500" rx="10"/></clipPath>
+      </defs>
+      <g clip-path="url(#frame)">
+        <rect width="600" height="500" fill="url(#wall)"/>
+        <!-- floor -->
+        <path d="M0 370 H600 V500 H0Z" fill="url(#floor)"/>
+        <g stroke="#2a120a" stroke-opacity=".5" stroke-width="2">
+          <path d="M0 400H600M0 436H600M0 474H600"/>
+          <path d="M120 370L80 500M240 370L228 500M360 370L372 500M480 370L520 500"/>
+        </g>
+        <!-- spotlight -->
+        <path class="beam" d="M270 0 H330 L430 420 H170 Z" fill="url(#beam)"/>
+        <ellipse class="beam" cx="300" cy="412" rx="170" ry="34" fill="url(#pool)"/>
+        <!-- stool with open book -->
+        <g>
+          <ellipse cx="250" cy="420" rx="54" ry="8" fill="#000" opacity=".35"/>
+          <path d="M214 330 L204 420 M286 330 L296 420 M226 330 L230 420 M274 330 L270 420" stroke="#2a120a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M214 384 H286" stroke="#2a120a" stroke-width="5"/>
+          <rect x="196" y="318" width="108" height="16" rx="8" fill="#3d1a10"/>
+          <rect x="196" y="318" width="108" height="6" rx="3" fill="#5c2b1a"/>
+          <!-- book -->
+          <path d="M250 316 C232 306 212 304 198 308 L198 300 C214 294 236 296 250 306 Z" fill="#f3ead8"/>
+          <path d="M250 316 C268 306 288 304 302 308 L302 300 C286 294 264 296 250 306 Z" fill="#fffaf0"/>
+          <path d="M198 300 C214 288 236 290 250 300 C264 290 286 288 302 300 L302 304 C286 294 264 296 250 306 C236 296 214 294 198 304Z" fill="#fff"/>
+          <path d="M210 298 C222 293 234 294 244 299 M210 303 C222 298 234 299 244 304 M256 299 C266 294 278 293 290 298 M256 304 C266 299 278 298 290 303" stroke="#b8a98e" stroke-width="1.4" fill="none"/>
+        </g>
+        <!-- mic stand -->
+        <g>
+          <ellipse cx="372" cy="420" rx="40" ry="6" fill="#000" opacity=".35"/>
+          <path d="M352 418 L372 404 L392 418" stroke="#1a1014" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M372 404 V250" stroke="#2a1d22" stroke-width="6" stroke-linecap="round"/>
+          <path d="M374 404 V252" stroke="#6d5a62" stroke-width="1.5"/>
+          <path d="M372 252 L356 232" stroke="#2a1d22" stroke-width="5" stroke-linecap="round"/>
+          <rect x="342" y="206" width="20" height="34" rx="10" transform="rotate(-38 352 223)" fill="#2a1d22"/>
+          <rect x="342" y="206" width="20" height="16" rx="8" transform="rotate(-38 352 223)" fill="#8b7a80"/>
+          <circle cx="345" cy="212" r="2" fill="#fff" opacity=".7"/>
+        </g>
+        <!-- curtains -->
+        <path class="curL" d="M0 0 H130 C118 120 108 260 96 500 H0Z" fill="url(#drape)"/>
+        <path class="curR" d="M600 0 H470 C482 120 492 260 504 500 H600Z" fill="url(#drape)"/>
+        <path d="M0 0 H600 V46 C560 70 520 70 480 46 C440 70 400 70 360 46 C320 70 280 70 240 46 C200 70 160 70 120 46 C80 70 40 70 0 46Z" fill="#7a1128"/>
+        <path d="M0 40 C40 64 80 64 120 40 C160 64 200 64 240 40 C280 64 320 64 360 40 C400 64 440 64 480 40 C520 64 560 64 600 40" stroke="#ffcc4d" stroke-width="3" fill="none" opacity=".85"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="subjects"><div class="wrap">
+  <h2>What I teach</h2>
+  <p class="lede">Reading and writing are life skills, and so is speaking up. We work on all of them.</p>
+  <div class="subjects" id="subjectList"></div>
+  <p class="grades" data-c="grades"></p>
+</div></section>
+
+<section class="band alt" id="classes"><div class="wrap">
+  <h2>1-on-1 and group classes</h2>
+  <p class="lede">Classes are 30 or 60 minutes over webcam, so you can join from anywhere.</p>
+  <div class="rates" id="formatList" style="max-width:none"></div>
+</div></section>
+
+<section class="band" id="packages"><div class="wrap">
+  <h2>Class packages</h2>
+  <p class="lede">Progress comes from showing up regularly. Packages make that easy.</p>
+  <div class="rates" id="packageList" style="max-width:none"></div>
+  <p class="note" data-c="packagesNote"></p>
+  <p style="margin-top:20px"><a class="btn red" href="book.html">Ask about a package</a></p>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap two">
+  <div>
+    <h2>About me</h2>
+    <div id="aboutText"></div>
+  </div>
+  <div>
+    <img class="photo" id="photo" alt="" hidden>
+    <h3 id="approachTitle" style="margin-top:6px">What every student should know</h3>
+    <div class="approach" id="approachList"></div>
+  </div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <h2>What families say</h2>
+  <div class="score">
+    <b data-c="rating">5.0</b>
+    <div><div class="stars" aria-hidden="true">★★★★★</div><div class="src" id="ratingLine"></div></div>
+  </div>
+  <div class="reviews" id="reviewList"></div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap" style="max-width:820px">
+  <h2>Questions</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2 data-c="closingLine"></h2>
+  <a class="btn" href="book.html">Book a class</a>
+  <p class="contact" id="contactLine"></p>
+</div></section>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="site.js"></script>
+<script>
+{
+  const C = window.CONFIG, esc = window.esc;
+  const $ = id => document.getElementById(id);
+  const price = p => p ? esc(p) : 'Ask for pricing';
+
+  $('creds').innerHTML = C.credentials.map(c => `<li>${esc(c)}</li>`).join('');
+  $('subjectList').innerHTML = C.subjects.map(s =>
+    `<div class="subj"><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('');
+  const priceRows = rows => `<div class="plist">${rows.map(r =>
+    `<div><span class="price">${esc(r.price)}</span><span class="len">${esc(r.length)}${r.save ? ` <em>save ${esc(r.save)}</em>` : ''}</span></div>`).join('')}</div>`;
+  $('formatList').innerHTML = C.formats.map(f =>
+    `<div class="rate"><h3>${esc(f.name)}</h3><p style="color:var(--soft)">${esc(f.detail)}</p>
+      ${f.showPrices ? priceRows(C.prices.map(p => ({ price: p.price, length: `per ${p.length} class` })))
+        : f.price ? priceRows([{ price: f.price, length: f.per }]) : '<div class="price" style="font-size:28px">Ask for pricing</div>'}</div>`).join('');
+  $('packageList').innerHTML = C.packages.map(p =>
+    `<div class="rate"><h3>${esc(p.name)}</h3><div class="len">${esc(p.classes)} classes</div>
+      ${priceRows([{ price: p.p30, length: `${p.classes} × 30 min`, save: p.save30 }, { price: p.p60, length: `${p.classes} × 60 min`, save: p.save60 }])}
+      <p style="color:var(--soft);margin:12px 0 0">${esc(p.detail)}</p></div>`).join('');
+  $('aboutText').innerHTML = C.about.map(p => `<p>${esc(p)}</p>`).join('');
+  $('approachList').innerHTML = C.approach.map(a =>
+    `<div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div>`).join('');
+  if (C.photo) { const ph = $('photo'); ph.src = C.photo; ph.alt = C.name; ph.hidden = false; }
+  $('ratingLine').textContent = `from ${C.ratingCount} ratings on a previous tutoring platform`;
+  $('reviewList').innerHTML = C.reviews.map(r =>
+    `<figure class="rev"><blockquote>“${esc(r.text)}”</blockquote>
+      <figcaption>${esc(r.meta)}</figcaption></figure>`).join('');
+  $('faqList').innerHTML = C.faq.map(f =>
+    `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

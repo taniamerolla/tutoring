@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="sample" id="sample" hidden>Almost done: add your email in config.js, then set sample to false.</div>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html" data-c="name">Tutoring</a>
+  <a href="index.html#subjects" class="hide-sm">Subjects</a>
+  <a href="index.html#rates" class="hide-sm">Rates</a>
+  <a href="index.html">Home</a>
+</div></nav>
+
+<main class="band book"><div class="wrap">
+  <h1>Book a class</h1>
+  <p class="sub" id="bookSub"></p>
+
+  <!-- Acuity Scheduling calendar (shown when acuityUrl is set in config.js) -->
+  <div id="acuity" hidden>
+    <iframe id="acuityFrame" title="Book a class with Tania" width="100%" height="900" frameborder="0" style="border:0;border-radius:6px;background:#fff;margin-top:20px"></iframe>
+    <h2 style="margin-top:48px;font-size:30px">Can't find a time that works?</h2>
+    <p class="sub">Send me a request for another time, including earlier in the day, and I'll get back to you.</p>
+  </div>
+
+  <!-- Built-in request form -->
+  <div id="picker">
+    <div class="panel">
+      <div id="lenWrap"><h3>Class length</h3>
+      <div class="lens" id="lens"></div></div>
+
+      <h3>Pick a day</h3>
+      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+
+      <h3 style="margin-top:18px">Pick a time <span class="sub" style="font:15px Figtree,sans-serif" id="tz"></span></h3>
+      <div class="times" id="times" role="group" aria-label="Choose a time"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Your details</h3>
+      <p>Requested time: <span id="pickedText" class="empty">pick a day and time above</span></p>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Your name<input name="name" id="fName" autocomplete="name" required></label>
+          <label>Email<input name="email" id="fEmail" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row">
+          <label>Subject
+            <select name="subject" id="fSubject"></select>
+          </label>
+          <label>Type of class
+            <select name="classType" id="fType"></select>
+          </label>
+        </div>
+        <label>Student's grade and what you'd like to work on
+          <textarea name="notes" id="fNotes" placeholder="e.g. 5th grade, book report due next week, and nervous about presenting it"></textarea>
+        </label>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div><button class="btn" id="send" type="submit" disabled>Send booking request</button></div>
+      </form>
+    </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="site.js"></script>
+<script>
+{
+  const C = window.CONFIG, esc = window.esc;
+  const $ = id => document.getElementById(id);
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  if (C.acuityUrl) {
+    $('bookSub').textContent = 'Classes are over webcam. Pick a class type and time below, and you\'ll get a confirmation email right away.';
+    $('acuity').hidden = false;
+    $('acuityFrame').src = C.acuityUrl;
+    const sc = document.createElement('script');
+    sc.src = 'https://embed.acuityscheduling.com/js/embed.js';
+    document.body.appendChild(sc);
+  }
+  {
+    if (!C.acuityUrl) $('bookSub').textContent = `Classes are over webcam. Pick a time and send a request, and I'll confirm by email. Times are ${C.timezone}; earlier times are available by request.`;
+    $('fType').innerHTML = C.classTypes.map(t => `<option>${esc(t)}</option>`).join('') + C.packages.map(p => `<option>${esc(p.name)} package (${esc(p.classes)} classes)</option>`).join('');
+    if (C.sessionLengths.length < 2) $('lenWrap').hidden = true;
+    $('tz').textContent = `(${C.timezone})`;
+
+    let len = C.sessionLengths[0], day = null, time = null;
+
+    $('fSubject').innerHTML = C.subjects.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>Not sure yet</option>';
+
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const fmt = m => { const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am';
+      return `${(h + 11) % 12 + 1}:${String(mm).padStart(2, '0')} ${ap}`; };
+
+    function slotsFor(d) {
+      const ranges = C.availability[DAYS[d.getDay()]] || [];
+      const earliest = Date.now() + C.minNoticeHours * 3600e3, out = [];
+      for (const r of ranges) {
+        const [a, b] = r.split('-').map(toMin);
+        for (let m = a; m + len <= b; m += 30) {
+          const t = new Date(d); t.setHours(0, m, 0, 0);
+          if (t.getTime() >= earliest) out.push(m);
+        }
+      }
+      return out;
+    }
+
+    const dates = [];
+    for (let i = 0; i <= C.daysAhead; i++) {
+      const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); dates.push(d);
+    }
+
+    function renderLens() {
+      $('lens').innerHTML = C.sessionLengths.map(l =>
+        `<button type="button" class="chip" data-l="${l}" aria-pressed="${l === len}">${l} min</button>`).join('');
+    }
+    function renderDays() {
+      const open = dates.filter(d => slotsFor(d).length);
+      if (day && !open.some(d => +d === +day)) { day = null; time = null; }
+      if (!day && open.length) day = open[0];
+      $('days').innerHTML = open.length ? open.map(d =>
+        `<button type="button" class="day" data-d="${+d}" aria-pressed="${+d === +day}">
+          ${DAYS[d.getDay()]}<b>${d.getDate()}</b>${d.toLocaleString('en-US', { month: 'short' })}</button>`).join('')
+        : '<p class="empty">No open times in the next two weeks. Email me and we\'ll find one.</p>';
+    }
+    function renderTimes() {
+      const s = day ? slotsFor(day) : [];
+      if (time !== null && !s.includes(time)) time = null;
+      $('times').innerHTML = s.length ? s.map(m =>
+        `<button type="button" class="chip" data-t="${m}" aria-pressed="${m === time}">${fmt(m)}</button>`).join('')
+        : '<p class="empty">Pick a day to see times.</p>';
+      renderPicked();
+    }
+    function pickedLabel() {
+      return `${day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, ${fmt(time)}–${fmt(time + len)} ${C.timezone} (${len} min)`;
+    }
+    function renderPicked() {
+      const p = $('pickedText');
+      if (day && time !== null) { p.textContent = pickedLabel(); p.className = 'picked'; }
+      else { p.textContent = 'pick a day and time above'; p.className = 'empty'; }
+      $('send').disabled = !(day && time !== null);
+    }
+    function all() { renderLens(); renderDays(); renderTimes(); }
+
+    $('lens').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; len = +b.dataset.l; all(); });
+    $('days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return;
+      day = new Date(+b.dataset.d); time = null; renderDays(); renderTimes(); });
+    $('times').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return;
+      time = +b.dataset.t; renderTimes(); });
+
+    const status = (msg, err) => { const s = $('status'); s.textContent = msg; s.className = 'status show' + (err ? ' err' : ''); };
+
+    $('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = $('fName').value.trim(), email = $('fEmail').value.trim();
+      if (!name || !/^\S+@\S+\.\S+$/.test(email)) { status('Please add your name and a valid email so I can confirm.', true); return; }
+      const data = { name, email, requested_time: pickedLabel(), subject: $('fSubject').value,
+        class_type: $('fType').value, notes: $('fNotes').value.trim(), _subject: `Class request: ${name}, ${pickedLabel()}` };
+
+      if (C.formspreeId) {
+        $('send').disabled = true; status('Sending…');
+        try {
+          const r = await fetch(`https://formspree.io/f/${encodeURIComponent(C.formspreeId)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          if (!r.ok) throw new Error();
+          status(`Request sent for ${pickedLabel()}. I'll email ${email} to confirm.`);
+          $('form').reset();
+        } catch {
+          status(`That didn't go through. Please email ${C.email} with your preferred time instead.`, true);
+        }
+        $('send').disabled = false;
+      } else {
+        const body = `Hi ${C.name.split(' ')[0]},\n\nI'd like to book a class.\n\nTime: ${data.requested_time}\nSubject: ${data.subject}\nClass type: ${data.class_type}\nNotes: ${data.notes || '-'}\n\nThanks,\n${name}\n${email}`;
+        location.href = `mailto:${C.email}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+        status(`Your email app should open with the request filled in. If it doesn't, email ${C.email} with your preferred time.`);
+      }
+    });
+
+    all();
+  }
+}
+</script>
+</body>
+</html>
